@@ -628,31 +628,44 @@ ul   { list-style: none; }
   z-index: 0;
 }
 
-/* Avatar card */
+/* Avatar portrait centerpiece */
 .hero__card {
   position: relative;
   z-index: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  padding: var(--sp-6);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--sp-4);
-  box-shadow: var(--shadow-lg);
-  width: 220px;
+  box-shadow: none;
+  width: auto;
 }
 
 .hero__avatar {
-  width: 130px; height: 130px;
-  border-radius: var(--r-lg);
+  width: 220px;
+  height: 220px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   background: var(--accent-soft);
-  border: 2px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; flex-shrink: 0;
+  border: 5px solid var(--surface);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
 }
-.hero__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 22%;
+  border-radius: 50%;
+  display: block;
+}
 .hero__avatar span {
   font-family: var(--font-heading);
   font-size: 2.4rem;
@@ -661,7 +674,15 @@ ul   { list-style: none; }
   letter-spacing: -0.04em;
 }
 
-.hero__card-info { text-align: center; }
+.hero__card-info {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 8px 18px;
+  box-shadow: var(--shadow-sm);
+}
 .hero__card-name {
   font-family: var(--font-heading);
   font-size: var(--text-md);
@@ -1065,7 +1086,8 @@ ul   { list-style: none; }
   .hero__actions, .hero__social-row { justify-content: center; }
   .hero__visual { order: -1; padding-block: var(--sp-8); }
   .hero__ring { width: 260px; height: 260px; }
-  .hero__card { width: 190px; }
+  .hero__card { width: auto; }
+  .hero__avatar { width: 185px; height: 185px; }
   .hero__float--cgpa { right: 0; }
   .hero__float--projects { left: 0; }
   .about__layout { grid-template-columns: 1fr; gap: var(--sp-10); }
@@ -1104,8 +1126,8 @@ ul   { list-style: none; }
 @media (max-width: 540px) {
   :root { --sp-32: 5rem; }
   .section__title { font-size: var(--text-2xl); }
-  .hero__card { width: 165px; }
-  .hero__avatar { width: 100px; height: 100px; }
+  .hero__card { width: auto; }
+  .hero__avatar { width: 155px; height: 155px; }
   .hero__avatar span { font-size: 2rem; }
   .hero__float { padding: var(--sp-2) var(--sp-3); font-size: 0.8rem; }
   .hero__float-value { font-size: var(--text-md); }
