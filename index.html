@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aishwarya A — CSE Student &amp; Developer | Portfolio</title>
-  <meta name="description" content="Personal portfolio website of Aishwarya A, CSE student and aspiring software developer." />
+  <title>Aishwarya A — Computer Science Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Aishwarya A, Computer Science Engineering student at PESITM Shivamogga focused on software development, practical web systems, and AI."
+  />
   <meta property="og:title" content="Aishwarya A — Portfolio" />
-  <meta property="og:description" content="Personal portfolio website of Aishwarya A, CSE student and aspiring software developer." />
+  <meta
+    property="og:description"
+    content="Computer Science Engineering student building structured web systems, clean codebases, and practical software."
+  />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Manrope (headings) + Inter (body) -->
+  <!-- Typography: Outfit (Display) + Playfair Display (Editorial Italic Accent) + DM Sans (Body) + JetBrains Mono (Tabular) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Remix Icons -->
+  <!-- Remix Icons (strictly for functional UI affordances) -->
   <link
     href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
     rel="stylesheet"
@@ -27,606 +33,622 @@
 </head>
 <body>
 
-  <!-- ══════════════════════════ NAVBAR ══════════════════════════ -->
-  <header class="navbar" id="navbar">
-    <div class="container navbar__inner">
+  <!-- ══════════════════════════ HEADER (3-ZONE CONTRACT) ══════════════════════════ -->
+  <header class="site-header" id="navbar">
+    <div class="container header__inner">
+      <a href="#home" class="brand">Aishwarya A.</a>
 
-      <a href="#home" class="navbar__logo">
-        <span class="navbar__logo-mark">A</span>
-        <span class="navbar__logo-text">Aishwarya</span>
-      </a>
-
-      <nav class="navbar__links" id="navLinks">
-        <a href="#home">Home</a>
+      <nav class="nav" id="navLinks" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <a href="https://github.com/aishwaryaaraikar2007-create" target="_blank" rel="noopener" class="navbar__cta btn btn--nav">
-        <i class="ri-github-fill"></i> GitHub
-      </a>
+      <div class="header__actions">
+        <a href="#contact" class="btn btn--primary btn--nav">Get in Touch</a>
 
-      <button class="navbar__hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
-  <!-- ══════════════════════════ HERO ══════════════════════════ -->
-  <section class="hero" id="home">
+  <main>
 
-    <!-- SVG arc rings — top-right quadrant, pure declarative, no JS -->
-    <svg class="hero__arc-svg" aria-hidden="true" focusable="false"
-         xmlns="http://www.w3.org/2000/svg" overflow="visible">
-      <!-- Each circle is centred on the top-right corner of the SVG viewport.
-           overflow:visible lets them spill into the hero; clip is on .hero -->
-      <circle class="ha ha--5" cx="100%" cy="0" r="560"/>
-      <circle class="ha ha--4" cx="100%" cy="0" r="430"/>
-      <circle class="ha ha--3" cx="100%" cy="0" r="310"/>
-      <circle class="ha ha--2" cx="100%" cy="0" r="200"/>
-      <circle class="ha ha--1" cx="100%" cy="0" r="104"/>
-    </svg>
+    <!-- ══════════════════════════ HERO (ARCHITECTURAL SPLIT) ══════════════════════════ -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero__grid">
 
-    <!-- Faint radial bloom behind the arcs -->
-    <div class="hero__glow" aria-hidden="true"></div>
+          <!-- Left: Editorial Introduction -->
+          <div class="hero__copy">
+            <p class="eyebrow">
+              Computer Science Engineering <span class="sep" aria-hidden="true">·</span> Shivamogga, India
+            </p>
 
-    <!-- Dot-grid texture, faded toward centre -->
-    <div class="hero__dots" aria-hidden="true"></div>
+            <h1 class="hero__title" data-kinetic-chars="true">Aishwarya A.</h1>
 
-    <div class="container hero__inner">
+            <p class="hero__lead">
+              Computer Science Engineering student building
+              <span class="kinetic-rotator" aria-live="polite">
+                <span class="kinetic-rotator__word is-active">structured web applications</span>
+                <span class="kinetic-rotator__word">clean, readable codebases</span>
+                <span class="kinetic-rotator__word">practical Node.js &amp; Java software</span>
+                <span class="kinetic-rotator__word">foundations in AI &amp; systems</span>
+              </span>
+            </p>
 
-      <!-- Left: Text -->
-      <div class="hero__text">
+            <p class="hero__bio">
+              First-year B.E. CSE undergraduate at PES Institute of Technology and Management
+              focused on turning core computer science fundamentals into practical,
+              well-documented software projects.
+            </p>
 
-        <div class="hero__eyebrow">
-          <span class="hero__eyebrow-dot"></span>
-          CSE Student &nbsp;·&nbsp; Aspiring Software Developer
-        </div>
+            <div class="hero__actions">
+              <a href="#projects" class="btn btn--primary btn--lg">
+                <span>View Selected Work</span>
+                <i class="ri-arrow-down-line" aria-hidden="true"></i>
+              </a>
+              <a href="#contact" class="btn btn--ghost btn--lg">
+                <span>Contact Me</span>
+              </a>
+            </div>
 
-        <h1 class="hero__name">
-          Hi, I'm<br />
-          <span class="hero__name-accent">Aishwarya.</span>
-        </h1>
-
-        <p class="hero__sub">
-          I'm passionate about software development and technology — exploring how
-          things are built and turning ideas into practical projects, one line of
-          code at a time.
-        </p>
-
-        <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">
-            View Projects <i class="ri-arrow-right-line"></i>
-          </a>
-          <a href="#contact" class="btn btn--ghost">
-            Contact Me
-          </a>
-        </div>
-
-        <div class="hero__social-row">
-          <span class="hero__social-label">Find me on</span>
-          <div class="hero__socials">
-            <a href="https://github.com/aishwaryaaraikar2007-create" target="_blank" rel="noopener" aria-label="GitHub">
-              <i class="ri-github-fill"></i>
-            </a>
-            <a href="https://linkedin.com/in/aishwarya-a-6b05503ba" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <i class="ri-linkedin-fill"></i>
-            </a>
-            <a href="mailto:aishwaryaaraikar2007@gmail.com" aria-label="Email">
-              <i class="ri-mail-fill"></i>
-            </a>
+            <div class="hero__profiles" aria-label="External profiles">
+              <a
+                href="https://github.com/aishwaryaaraikar2007-create"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                <span>GitHub</span>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a
+                href="https://linkedin.com/in/aishwarya-a-6b05503ba"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                <span>LinkedIn</span>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+              </a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="mailto:aishwaryaaraikar2007@gmail.com" class="text-link">
+                <span>aishwaryaaraikar2007@gmail.com</span>
+              </a>
+            </div>
           </div>
+
+          <!-- Right: Studio-Framed Editorial Portrait -->
+          <figure class="hero__portrait">
+            <div class="portrait__bezel spotlight-surface">
+              <div class="portrait__frame">
+                <img
+                  src="assets/photo.jpg"
+                  alt="Portrait of Aishwarya A, Computer Science Engineering student"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+            <figcaption class="portrait__caption">
+              <span>PESITM, Shivamogga</span>
+              <span class="mono">B.E. CSE · 2025–2029</span>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Full-Width Architectural Facts Strip -->
+        <dl class="dossier-strip" aria-label="Key academic and project summary">
+          <div class="dossier-strip__item">
+            <dt>Academic Standing</dt>
+            <dd class="mono">9.02 <span class="muted">/ 10 CGPA</span></dd>
+          </div>
+          <div class="dossier-strip__item">
+            <dt>Degree Program</dt>
+            <dd class="mono">B.E. CSE <span class="muted">2025–2029</span></dd>
+          </div>
+          <div class="dossier-strip__item">
+            <dt>Projects Completed</dt>
+            <dd class="mono">02 <span class="muted">Full-Stack &amp; Java</span></dd>
+          </div>
+          <div class="dossier-strip__item">
+            <dt>Academic Distinction</dt>
+            <dd class="mono">2nd Prize <span class="muted">Math Quiz</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ KINETIC EDITORIAL RIBBON ══════════════════════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Software Development</span><span class="marquee__sep">·</span>
+          <span>Full-Stack Web Systems</span><span class="marquee__sep">·</span>
+          <span>Node.js &amp; JavaScript</span><span class="marquee__sep">·</span>
+          <span>Java &amp; C Programming</span><span class="marquee__sep">·</span>
+          <span>Artificial Intelligence</span><span class="marquee__sep">·</span>
+          <span>Clean Documentation</span><span class="marquee__sep">·</span>
+        </div>
+        <div class="marquee__group">
+          <span>Software Development</span><span class="marquee__sep">·</span>
+          <span>Full-Stack Web Systems</span><span class="marquee__sep">·</span>
+          <span>Node.js &amp; JavaScript</span><span class="marquee__sep">·</span>
+          <span>Java &amp; C Programming</span><span class="marquee__sep">·</span>
+          <span>Artificial Intelligence</span><span class="marquee__sep">·</span>
+          <span>Clean Documentation</span><span class="marquee__sep">·</span>
         </div>
       </div>
+    </div>
 
-      <!-- Right: Visual composition -->
-      <div class="hero__visual" aria-hidden="true">
-
-        <!-- Main avatar card -->
-        <div class="hero__card">
-          <div class="hero__avatar">
-            <img src="assets/photo.jpg" alt="Aishwarya A — CSE Student" />
-          </div>
-          <div class="hero__card-info">
-            <p class="hero__card-name">Aishwarya A</p>
-            <p class="hero__card-role">CSE Student · PITM, Shivamogga</p>
-          </div>
-        </div>
-
-        <!-- Floating CGPA badge -->
-        <div class="hero__float hero__float--cgpa">
-          <i class="ri-graduation-cap-fill"></i>
+    <!-- ══════════════════════════ 01. SELECTED PROJECTS ══════════════════════════ -->
+    <section class="section section--band" id="projects">
+      <div class="container">
+        <header class="section__head section__head--split">
           <div>
-            <p class="hero__float-value">9.02</p>
-            <p class="hero__float-label">CGPA</p>
+            <p class="section__index mono">01 · Selected Work</p>
+            <h2 class="section__title" data-kinetic-words="true">Projects</h2>
           </div>
-        </div>
-
-        <!-- Floating projects badge -->
-        <div class="hero__float hero__float--projects">
-          <i class="ri-code-s-slash-line"></i>
-          <div>
-            <p class="hero__float-value">2</p>
-            <p class="hero__float-label">Projects</p>
-          </div>
-        </div>
-
-        <!-- Decorative ring around avatar -->
-        <div class="hero__ring" aria-hidden="true"></div>
-
-      </div>
-    </div>
-
-    <!-- Scroll cue -->
-    <a href="#about" class="hero__scroll" aria-label="Scroll to About">
-      <i class="ri-arrow-down-s-line"></i>
-    </a>
-
-  </section>
-
-  <!-- ══════════════════════════ ABOUT ══════════════════════════ -->
-  <section class="section about" id="about">
-    <div class="container">
-
-      <div class="section__header">
-        <span class="section__label">About me</span>
-        <h2 class="section__title">A little about<br />who I am</h2>
-      </div>
-
-      <div class="about__layout">
-
-        <!-- Left: narrative -->
-        <div class="about__narrative">
-          <p class="about__lead">
-            I'm a first-year Computer Science Engineering student at
-            PES Institute of Technology and Management, Shivamogga —
-            with a CGPA of 9.02 and a genuine curiosity for how software is built.
+          <p class="section__lead">
+            Practical software built from first principles without heavy frameworks.
+            Select any preview to inspect full size.
           </p>
-          <p class="about__body">
-            I started with Java and C, learning the fundamentals of logic,
-            data structures and problem-solving. Recently I stepped into
-            full-stack development — building OpenShelf, a digital library
-            system using Node.js, JavaScript and JSON-based storage.
-          </p>
-          <p class="about__body">
-            I'm still early in my journey, but I learn fast and care about
-            writing clean, purposeful code. My goal is to grow into a
-            software engineer who builds things that actually matter.
-          </p>
+        </header>
 
-          <div class="about__detail-row">
-            <div class="about__detail">
-              <i class="ri-map-pin-2-line"></i>
-              <span>Shivamogga, Karnataka</span>
-            </div>
-            <div class="about__detail">
-              <i class="ri-calendar-line"></i>
-              <span>2025 – 2029</span>
-            </div>
-            <div class="about__detail">
-              <i class="ri-award-line"></i>
-              <span>CGPA 9.02</span>
-            </div>
-          </div>
-        </div>
+        <div class="case-list">
 
-        <!-- Right: highlight cards -->
-        <div class="about__cards">
-          <div class="about__hcard">
-            <div class="about__hcard-icon">
-              <i class="ri-lightbulb-flash-line"></i>
-            </div>
-            <h3>Curious Learner</h3>
-            <p>Comfortable going from zero to working project, one concept at a time.</p>
-          </div>
+          <!-- Case Study 01: OpenShelf -->
+          <article class="case-row reveal">
+            <button
+              type="button"
+              class="case-row__media"
+              data-lightbox-src="assets/openshelf-dark-preview.jpg"
+              data-lightbox-title="OpenShelf — Digital Public Library & Book Exchange System"
+              data-lightbox-meta="Full-Stack Web Application · Node.js, JavaScript, JSON"
+              aria-label="Inspect OpenShelf project preview"
+            >
+              <img
+                src="assets/openshelf-dark-preview.jpg"
+                alt="OpenShelf digital public library and book exchange dark interface preview"
+                referrerpolicy="no-referrer"
+              />
+              <span class="media-expand" aria-hidden="true">
+                <i class="ri-fullscreen-line"></i>
+              </span>
+            </button>
 
-          <div class="about__hcard">
-            <div class="about__hcard-icon">
-              <i class="ri-stack-line"></i>
-            </div>
-            <h3>Full-Stack Mindset</h3>
-            <p>Interested in both frontend and backend — how every layer connects.</p>
-          </div>
-
-          <div class="about__hcard">
-            <div class="about__hcard-icon">
-              <i class="ri-file-text-line"></i>
-            </div>
-            <h3>Clear Communicator</h3>
-            <p>Strong documentation skills that make code readable and projects presentable.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ SKILLS ══════════════════════════ -->
-  <section class="section skills" id="skills">
-    <div class="container">
-
-      <div class="section__header">
-        <span class="section__label">Technical skills</span>
-        <h2 class="section__title">What I work with</h2>
-        <p class="section__sub">Honest labels — no inflated proficiency claims.</p>
-      </div>
-
-      <div class="skills__group-grid">
-
-        <!-- Group: Web & Backend -->
-        <div class="skills__group">
-          <p class="skills__group-title">Web &amp; Backend</p>
-          <div class="skills__row">
-
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--node">
-                <i class="ri-nodejs-line"></i>
+            <div class="case-row__content">
+              <div class="case-row__meta">
+                <span class="mono">01</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Full-Stack Web Application</span>
               </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">Node.js</span>
-                <span class="skill-pill__level skill-pill__level--learning">Learning</span>
-              </div>
-            </div>
 
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--js">
-                <i class="ri-javascript-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">JavaScript</span>
-                <span class="skill-pill__level skill-pill__level--learning">Learning</span>
-              </div>
-            </div>
+              <h3 class="case-row__title">OpenShelf</h3>
+              <p class="case-row__subtitle">Digital Public Library &amp; Book Exchange System</p>
 
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--html">
-                <i class="ri-html5-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">HTML &amp; CSS</span>
-                <span class="skill-pill__level skill-pill__level--learning">Learning</span>
-              </div>
-            </div>
+              <p class="case-row__desc">
+                A full-stack web application designed to help users explore books, manage
+                book listings, and participate in a digital book exchange platform. Built
+                without external frameworks or a database — Node.js drives the server logic,
+                JavaScript handles client interactions, and structured JSON files persist data.
+              </p>
 
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--json">
-                <i class="ri-file-code-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">JSON</span>
-                <span class="skill-pill__level skill-pill__level--learning">Learning</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Group: Systems & Languages -->
-        <div class="skills__group">
-          <p class="skills__group-title">Systems &amp; Languages</p>
-          <div class="skills__row">
-
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--java">
-                <i class="ri-cup-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">Java</span>
-                <span class="skill-pill__level skill-pill__level--basics">Basics</span>
-              </div>
-            </div>
-
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--c">
-                <i class="ri-terminal-box-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">C Programming</span>
-                <span class="skill-pill__level skill-pill__level--basics">Basics</span>
-              </div>
-            </div>
-
-            <div class="skill-pill">
-              <div class="skill-pill__icon skill-pill__icon--docs">
-                <i class="ri-file-text-line"></i>
-              </div>
-              <div class="skill-pill__text">
-                <span class="skill-pill__name">Documentation</span>
-                <span class="skill-pill__level skill-pill__level--proficient">Proficient</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ PROJECTS ══════════════════════════ -->
-  <section class="section projects" id="projects">
-    <div class="container">
-
-      <div class="section__header">
-        <span class="section__label">My work</span>
-        <h2 class="section__title">Projects</h2>
-        <p class="section__sub">Things I've built from scratch.</p>
-      </div>
-
-      <div class="projects__grid">
-
-        <!-- ── OpenShelf (featured) ── -->
-        <article class="pcard pcard--featured">
-          <div class="pcard__preview pcard__preview--blue">
-            <div class="pcard__preview-inner">
-              <div class="pcard__preview-icon"><i class="ri-book-shelf-line"></i></div>
-              <div class="pcard__preview-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <!-- Decorative mock UI lines -->
-              <div class="pcard__mock">
-                <div class="pcard__mock-bar pcard__mock-bar--wide"></div>
-                <div class="pcard__mock-bar pcard__mock-bar--mid"></div>
-                <div class="pcard__mock-row">
-                  <div class="pcard__mock-card"></div>
-                  <div class="pcard__mock-card"></div>
-                  <div class="pcard__mock-card"></div>
+              <dl class="spec-grid">
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="mono">Node.js · JavaScript · JSON</dd>
                 </div>
+                <div>
+                  <dt>Architecture</dt>
+                  <dd>Framework-free backend &amp; flat-file storage</dd>
+                </div>
+              </dl>
+
+              <div class="case-row__actions">
+                <a
+                  href="https://github.com/aishwaryaaraikar2007-create/Aish"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  <span>Source Code on GitHub</span>
+                  <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  data-lightbox-src="assets/openshelf-dark-preview.jpg"
+                  data-lightbox-title="OpenShelf — Digital Public Library & Book Exchange System"
+                  data-lightbox-meta="Full-Stack Web Application · Node.js, JavaScript, JSON"
+                >
+                  <span>Inspect Preview</span>
+                </button>
               </div>
             </div>
+          </article>
+
+          <!-- Case Study 02: Electricity Consumption Tracker -->
+          <article class="case-row case-row--reverse reveal">
+            <button
+              type="button"
+              class="case-row__media"
+              data-lightbox-src="assets/electricity-dark-preview.jpg"
+              data-lightbox-title="Electricity Consumption Tracker — Console-Based Java Application"
+              data-lightbox-meta="Java Microproject · Academic · Java, Console App"
+              aria-label="Inspect Electricity Consumption Tracker project preview"
+            >
+              <img
+                src="assets/electricity-dark-preview.jpg"
+                alt="Electricity Consumption Tracker Java console and monthly kWh usage analytics preview"
+                referrerpolicy="no-referrer"
+              />
+              <span class="media-expand" aria-hidden="true">
+                <i class="ri-fullscreen-line"></i>
+              </span>
+            </button>
+
+            <div class="case-row__content">
+              <div class="case-row__meta">
+                <span class="mono">02</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>Academic Microproject</span>
+              </div>
+
+              <h3 class="case-row__title">Electricity Consumption Tracker</h3>
+              <p class="case-row__subtitle">Console-Based Java Application</p>
+
+              <p class="case-row__desc">
+                A structured console-based Java application built to record, track, and
+                review monthly household electricity consumption. Implemented using core
+                programming foundations — arrays, control loops, and standard console I/O —
+                as my first end-to-end engineering project.
+              </p>
+
+              <dl class="spec-grid">
+                <div>
+                  <dt>Stack</dt>
+                  <dd class="mono">Java · Console I/O</dd>
+                </div>
+                <div>
+                  <dt>Core Concepts</dt>
+                  <dd>Arrays, iteration, structured user input</dd>
+                </div>
+              </dl>
+
+              <div class="case-row__actions">
+                <a
+                  href="https://github.com/aishwaryaaraikar2007-create"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  <span>View GitHub Profile</span>
+                  <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  data-lightbox-src="assets/electricity-dark-preview.jpg"
+                  data-lightbox-title="Electricity Consumption Tracker — Console-Based Java Application"
+                  data-lightbox-meta="Java Microproject · Academic · Java, Console App"
+                >
+                  <span>Inspect Preview</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ 02. ABOUT & APPROACH ══════════════════════════ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="editorial-split">
+
+          <header class="editorial-split__left">
+            <p class="section__index mono">02 · Profile</p>
+            <h2 class="section__title" data-kinetic-words="true">Engineering with clarity and discipline.</h2>
+            <p class="editorial-split__sub">
+              Shivamogga, Karnataka · B.E. CSE (2025 – 2029)
+            </p>
+          </header>
+
+          <div class="editorial-split__right">
+            <div class="prose reveal">
+              <p class="prose__lead">
+                I'm a first-year Computer Science Engineering student at PES Institute of
+                Technology and Management, Shivamogga, maintaining a 9.02 CGPA while
+                building a strong foundation in software engineering.
+              </p>
+              <p>
+                My journey began with Java and C, focusing on logic, data structures, and
+                structured problem-solving. From there, I expanded into full-stack web
+                development — building OpenShelf, a digital library and book exchange
+                system powered by Node.js, JavaScript, and JSON storage.
+              </p>
+              <p>
+                While I am early in my engineering career, I prioritize writing readable,
+                purposeful code, documenting my work thoroughly, and steadily exploring
+                software systems and AI technologies.
+              </p>
+            </div>
+
+            <ol class="principles reveal">
+              <li class="principle-row">
+                <span class="principle-row__num mono">01</span>
+                <div class="principle-row__body">
+                  <h3>First-Principles Learning</h3>
+                  <p>Comfortable moving from fundamentals to working software by understanding how each layer operates under the hood.</p>
+                </div>
+              </li>
+              <li class="principle-row">
+                <span class="principle-row__num mono">02</span>
+                <div class="principle-row__body">
+                  <h3>Full-Stack Perspective</h3>
+                  <p>Interested in both interface clarity and backend data flow — ensuring every component connects cleanly.</p>
+                </div>
+              </li>
+              <li class="principle-row">
+                <span class="principle-row__num mono">03</span>
+                <div class="principle-row__body">
+                  <h3>Clear Documentation</h3>
+                  <p>Strong technical writing habits that keep codebases approachable, maintainable, and easy to review.</p>
+                </div>
+              </li>
+            </ol>
           </div>
 
-          <div class="pcard__body">
-            <div class="pcard__meta">
-              <span class="pcard__type">Full-Stack Web Application</span>
-              <span class="pcard__badge">Featured</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ 03. TECHNICAL CAPABILITIES ══════════════════════════ -->
+    <section class="section section--band" id="skills">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="section__index mono">03 · Technical Capabilities</p>
+            <h2 class="section__title" data-kinetic-words="true">Skills &amp; Technologies</h2>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="segmented__btn is-active" data-skill-filter="all" role="tab" aria-selected="true">
+              All
+            </button>
+            <button type="button" class="segmented__btn" data-skill-filter="languages" role="tab" aria-selected="false">
+              Languages
+            </button>
+            <button type="button" class="segmented__btn" data-skill-filter="web" role="tab" aria-selected="false">
+              Web
+            </button>
+            <button type="button" class="segmented__btn" data-skill-filter="practices" role="tab" aria-selected="false">
+              Practices
+            </button>
+          </div>
+        </header>
+
+        <div class="ledger" role="region" aria-label="Technical skills directory">
+          <div class="ledger__head" aria-hidden="true">
+            <span>Technology</span>
+            <span>Category</span>
+            <span>Applied Context</span>
+            <span class="ledger__right">Stage</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="languages">
+            <span class="ledger__name">JavaScript</span>
+            <span class="ledger__cat">Programming Languages</span>
+            <span class="ledger__note">Client-side interactions and server scripting for OpenShelf</span>
+            <span class="ledger__level mono">Learning</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="languages">
+            <span class="ledger__name">Java</span>
+            <span class="ledger__cat">Programming Languages</span>
+            <span class="ledger__note">Arrays, control flow, and console I/O microprojects</span>
+            <span class="ledger__level mono">Basics</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="languages">
+            <span class="ledger__name">C Programming</span>
+            <span class="ledger__cat">Programming Languages</span>
+            <span class="ledger__note">Procedural fundamentals, logic, and core data structures</span>
+            <span class="ledger__level mono">Basics</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="web">
+            <span class="ledger__name">Node.js</span>
+            <span class="ledger__cat">Web Development</span>
+            <span class="ledger__note">Lightweight backend routing and file operations</span>
+            <span class="ledger__level mono">Learning</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="web">
+            <span class="ledger__name">HTML &amp; CSS</span>
+            <span class="ledger__cat">Web Development</span>
+            <span class="ledger__note">Semantic page architecture and responsive layout systems</span>
+            <span class="ledger__level mono">Learning</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="web">
+            <span class="ledger__name">JSON</span>
+            <span class="ledger__cat">Web Development</span>
+            <span class="ledger__note">Structured flat-file storage and data exchange</span>
+            <span class="ledger__level mono">Learning</span>
+          </div>
+
+          <div class="ledger__row reveal" data-category="practices">
+            <span class="ledger__name">Documentation</span>
+            <span class="ledger__cat">Engineering Practices</span>
+            <span class="ledger__note">Structured project notes, readable code, and technical write-ups</span>
+            <span class="ledger__level ledger__level--strong mono">Proficient</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ 04. EDUCATION & RECOGNITION ══════════════════════════ -->
+    <section class="section" id="education">
+      <div class="container">
+        <header class="section__head">
+          <p class="section__index mono">04 · Academic Record</p>
+          <h2 class="section__title" data-kinetic-words="true">Education &amp; Recognition</h2>
+        </header>
+
+        <div class="record-grid">
+
+          <article class="record-panel spotlight-surface reveal">
+            <div class="record-panel__top">
+              <span class="mono record-panel__date">2025 – 2029</span>
+              <span class="mono record-panel__metric">CGPA 9.02</span>
             </div>
+            <h3 class="record-panel__title">B.E. Computer Science and Engineering</h3>
+            <p class="record-panel__org">PES Institute of Technology and Management, Shivamogga</p>
 
-            <h3 class="pcard__title">OpenShelf</h3>
-            <p class="pcard__subtitle">Digital Public Library &amp; Book Exchange System</p>
+            <ul class="record-list">
+              <li>First-year undergraduate in a four-year engineering curriculum.</li>
+              <li>Core coursework: Data Structures, Java, C Programming, and Engineering Mathematics.</li>
+              <li>Built OpenShelf — a full-stack digital library platform using Node.js, JavaScript, and JSON.</li>
+              <li>Developed an Electricity Consumption Tracker as an academic Java microproject.</li>
+            </ul>
+          </article>
 
-            <p class="pcard__desc">
-              A full-stack web application designed to help users explore books,
-              manage book listings, and participate in a digital book exchange platform.
-              Built without frameworks or a database — Node.js handles the backend,
-              JavaScript powers the frontend, and JSON files store the data.
+          <article class="record-panel record-panel--side spotlight-surface reveal">
+            <div class="record-panel__top">
+              <span class="mono record-panel__date">Inter-College</span>
+              <span class="mono record-panel__metric">2nd Prize</span>
+            </div>
+            <h3 class="record-panel__title">Mathematics Quiz Competition</h3>
+            <p class="record-panel__org">Non-Technical Academic Event</p>
+            <p class="record-panel__desc">
+              Awarded second place in an inter-college mathematics quiz, recognizing
+              analytical reasoning, precision, and problem-solving under time constraints.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════ 05. CONTACT ══════════════════════════ -->
+    <section class="section section--band" id="contact">
+      <div class="container">
+        <div class="contact-split">
+
+          <div class="contact-split__copy reveal">
+            <p class="section__index mono">05 · Contact</p>
+            <h2 class="contact__title" data-kinetic-words="true">Open to collaborations and conversations.</h2>
+            <p class="contact__desc">
+              Whether you would like to discuss software development, project ideas,
+              or student engineering opportunities, email is the fastest way to reach me.
             </p>
 
-            <div class="pcard__stack">
-              <span class="pcard__stack-label">Tech Stack</span>
-              <div class="pcard__tags">
-                <span class="ptag ptag--node"><i class="ri-nodejs-line"></i>Node.js</span>
-                <span class="ptag ptag--js"><i class="ri-javascript-line"></i>JavaScript</span>
-                <span class="ptag ptag--json"><i class="ri-file-code-line"></i>JSON</span>
-              </div>
-            </div>
-
-            <div class="pcard__footer">
-              <a href="https://github.com/aishwaryaaraikar2007-create/Aish" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
-                <i class="ri-github-fill"></i> View on GitHub
+            <div class="contact__actions">
+              <a href="mailto:aishwaryaaraikar2007@gmail.com" class="btn btn--primary btn--lg">
+                <span>Send an Email</span>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
               </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── Electricity Tracker ── -->
-        <article class="pcard">
-          <div class="pcard__preview pcard__preview--amber">
-            <div class="pcard__preview-inner">
-              <div class="pcard__preview-icon"><i class="ri-flashlight-line"></i></div>
-              <div class="pcard__preview-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="pcard__mock">
-                <div class="pcard__mock-bar pcard__mock-bar--wide"></div>
-                <div class="pcard__mock-bar pcard__mock-bar--short"></div>
-                <div class="pcard__mock-bar pcard__mock-bar--mid"></div>
-              </div>
+              <button
+                type="button"
+                class="btn btn--ghost btn--lg"
+                id="copyEmailBtn"
+                data-email="aishwaryaaraikar2007@gmail.com"
+              >
+                <i class="ri-file-copy-line" aria-hidden="true"></i>
+                <span id="copyEmailLabel">Copy Email</span>
+              </button>
             </div>
           </div>
 
-          <div class="pcard__body">
-            <div class="pcard__meta">
-              <span class="pcard__type">Java Microproject · Academic</span>
-            </div>
+          <div class="channel-list reveal">
+            <a href="mailto:aishwaryaaraikar2007@gmail.com" class="channel-row">
+              <span class="channel-row__label mono">Email</span>
+              <span class="channel-row__value">aishwaryaaraikar2007@gmail.com</span>
+              <i class="ri-arrow-right-up-line channel-row__arrow" aria-hidden="true"></i>
+            </a>
 
-            <h3 class="pcard__title">Electricity Consumption Tracker</h3>
-            <p class="pcard__subtitle">Console-Based Java Application</p>
+            <a
+              href="https://github.com/aishwaryaaraikar2007-create"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row"
+            >
+              <span class="channel-row__label mono">GitHub</span>
+              <span class="channel-row__value">github.com/aishwaryaaraikar2007-create</span>
+              <i class="ri-arrow-right-up-line channel-row__arrow" aria-hidden="true"></i>
+            </a>
 
-            <p class="pcard__desc">
-              A console-based Java application to record and manage monthly
-              electricity consumption using fundamental Java concepts — arrays,
-              loops, and basic I/O. My first hands-on programming project.
-            </p>
-
-            <div class="pcard__stack">
-              <span class="pcard__stack-label">Tech Stack</span>
-              <div class="pcard__tags">
-                <span class="ptag ptag--java"><i class="ri-cup-line"></i>Java</span>
-                <span class="ptag ptag--console"><i class="ri-terminal-line"></i>Console App</span>
-              </div>
-            </div>
-
-            <div class="pcard__footer">
-              <a href="https://github.com/aishwaryaaraikar2007-create" target="_blank" rel="noopener" class="btn btn--outline btn--sm">
-                <i class="ri-github-fill"></i> View on GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ EDUCATION ══════════════════════════ -->
-  <section class="section education" id="education">
-    <div class="container">
-
-      <div class="section__header">
-        <span class="section__label">Academic background</span>
-        <h2 class="section__title">Education</h2>
-      </div>
-
-      <div class="edu__wrap">
-        <div class="edu__card">
-
-          <div class="edu__left">
-            <div class="edu__icon-wrap">
-              <i class="ri-graduation-cap-fill"></i>
-            </div>
-            <div class="edu__year-line">
-              <span class="edu__year">2025</span>
-              <div class="edu__year-track"></div>
-              <span class="edu__year">2029</span>
-            </div>
-          </div>
-
-          <div class="edu__right">
-            <div class="edu__top-row">
-              <div>
-                <h3 class="edu__degree">B.E. Computer Science and Engineering</h3>
-                <p class="edu__college">
-                  <i class="ri-building-2-line"></i>
-                  PES Institute of Technology and Management, Shivamogga
-                </p>
-              </div>
-              <div class="edu__badges">
-                <span class="edu__badge edu__badge--duration">2025 – 2029</span>
-                <span class="edu__badge edu__badge--cgpa">
-                  <i class="ri-star-fill"></i> CGPA: 9.02
-                </span>
-              </div>
-            </div>
-
-            <div class="edu__highlights">
-              <div class="edu__highlight">
-                <i class="ri-checkbox-circle-line"></i>
-                <span>Currently in the first year of a four-year program.</span>
-              </div>
-              <div class="edu__highlight">
-                <i class="ri-checkbox-circle-line"></i>
-                <span>Core subjects: Data Structures, Java, C Programming, Engineering Mathematics.</span>
-              </div>
-              <div class="edu__highlight">
-                <i class="ri-checkbox-circle-line"></i>
-                <span>Built OpenShelf — a full-stack digital library system using Node.js, JavaScript and JSON.</span>
-              </div>
-              <div class="edu__highlight">
-                <i class="ri-checkbox-circle-line"></i>
-                <span>Completed an Electricity Consumption Tracker as a Java microproject.</span>
-              </div>
-            </div>
+            <a
+              href="https://linkedin.com/in/aishwarya-a-6b05503ba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row"
+            >
+              <span class="channel-row__label mono">LinkedIn</span>
+              <span class="channel-row__value">linkedin.com/in/aishwarya-a-6b05503ba</span>
+              <i class="ri-arrow-right-up-line channel-row__arrow" aria-hidden="true"></i>
+            </a>
           </div>
 
         </div>
       </div>
+    </section>
 
-      <!-- Achievement tucked inside education for flow -->
-      <div class="achieve__inline">
-        <div class="achieve__inline-card">
-          <div class="achieve__inline-icon">
-            <i class="ri-trophy-fill"></i>
-          </div>
-          <div class="achieve__inline-body">
-            <span class="achieve__inline-tag">Achievement · Non-Technical Event</span>
-            <h4 class="achieve__inline-title">Second Prize — Mathematics Quiz Competition</h4>
-            <p class="achieve__inline-desc">
-              Secured second place in an inter-college mathematics quiz, demonstrating
-              strong analytical and problem-solving skills.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ CONTACT ══════════════════════════ -->
-  <section class="section contact" id="contact">
-    <div class="container">
-
-      <div class="contact__layout">
-
-        <!-- Left: headline -->
-        <div class="contact__left">
-          <span class="section__label">Get in touch</span>
-          <h2 class="contact__title">
-            Let's start a<br />
-            <span class="contact__title-accent">conversation.</span>
-          </h2>
-          <p class="contact__sub">
-            I'm open to collaborations, project ideas and conversations
-            about technology. The best way to reach me is by email.
-          </p>
-          <a href="mailto:aishwaryaaraikar2007@gmail.com" class="btn btn--primary contact__email-btn">
-            <i class="ri-mail-send-line"></i> Send an Email
-          </a>
-        </div>
-
-        <!-- Right: links -->
-        <div class="contact__right">
-          <a href="mailto:aishwaryaaraikar2007@gmail.com" class="contact-link">
-            <div class="contact-link__icon">
-              <i class="ri-mail-line"></i>
-            </div>
-            <div class="contact-link__text">
-              <span class="contact-link__label">Email</span>
-              <span class="contact-link__value">aishwaryaaraikar2007@gmail.com</span>
-            </div>
-            <i class="ri-arrow-right-up-line contact-link__arrow"></i>
-          </a>
-
-          <a href="https://github.com/aishwaryaaraikar2007-create" target="_blank" rel="noopener" class="contact-link">
-            <div class="contact-link__icon">
-              <i class="ri-github-line"></i>
-            </div>
-            <div class="contact-link__text">
-              <span class="contact-link__label">GitHub</span>
-              <span class="contact-link__value">aishwaryaaraikar2007-create</span>
-            </div>
-            <i class="ri-arrow-right-up-line contact-link__arrow"></i>
-          </a>
-
-          <a href="https://linkedin.com/in/aishwarya-a-6b05503ba" target="_blank" rel="noopener" class="contact-link">
-            <div class="contact-link__icon">
-              <i class="ri-linkedin-line"></i>
-            </div>
-            <div class="contact-link__text">
-              <span class="contact-link__label">LinkedIn</span>
-              <span class="contact-link__value">aishwarya-a-6b05503ba</span>
-            </div>
-            <i class="ri-arrow-right-up-line contact-link__arrow"></i>
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- ══════════════════════════ FOOTER ══════════════════════════ -->
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer__inner">
-      <p class="footer__copy">
-        &copy; <span id="year"></span> Aishwarya A &nbsp;·&nbsp; Built with HTML, CSS, JavaScript &amp; Node.js
-      </p>
-      <div class="footer__socials">
-        <a href="https://github.com/aishwaryaaraikar2007-create" target="_blank" rel="noopener" aria-label="GitHub">
-          <i class="ri-github-fill"></i>
-        </a>
-        <a href="https://linkedin.com/in/aishwarya-a-6b05503ba" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <i class="ri-linkedin-fill"></i>
-        </a>
-        <a href="mailto:aishwaryaaraikar2007@gmail.com" aria-label="Email">
-          <i class="ri-mail-fill"></i>
-        </a>
+      <div class="footer__meta">
+        <span class="footer__brand">Aishwarya A.</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="footer__copy">&copy; <span id="year"></span> · Built with HTML, CSS, JavaScript &amp; Node.js</span>
       </div>
+
+      <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <span>Back to Top</span>
+        <i class="ri-arrow-up-line" aria-hidden="true"></i>
+      </button>
     </div>
   </footer>
+
+  <!-- ══════════════════════════ LIGHTBOX MODAL ══════════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <div>
+          <p class="lightbox__meta mono" id="lightboxMeta"></p>
+          <h3 class="lightbox__title" id="lightboxTitle"></h3>
+        </div>
+        <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close preview">
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightboxImage" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
